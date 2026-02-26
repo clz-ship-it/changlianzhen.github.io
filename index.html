@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常连镇 | AI产品经理</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 粒子动画背景 -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 编辑模式切换按钮 -->
+    <button class="edit-toggle" id="editToggle" title="切换编辑模式">
+        <i class="fas fa-pen"></i>
+        <span>编辑模式</span>
+    </button>
+
+    <!-- 保存提示 -->
+    <div class="save-toast" id="saveToast">✅ 已自动保存</div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand" data-editable="navBrand">常连镇</div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link">首页</a>
+            <a href="#about" class="nav-link">关于我</a>
+            <a href="#experience" class="nav-link">实习经历</a>
+            <a href="#projects" class="nav-link">项目经历</a>
+            <a href="#skills" class="nav-link">技能</a>
+            <a href="#awards" class="nav-link">荣誉</a>
+            <a href="#contact" class="nav-link">联系我</a>
+        </div>
+        <div class="nav-hamburger" id="navHamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero" id="hero">
+        <div class="hero-content animate-on-scroll">
+            <div class="hero-greeting" data-editable="heroGreeting">你好，我是</div>
+            <h1 class="hero-name glitch" data-editable="heroName">常连镇</h1>
+            <div class="hero-title-wrapper">
+                <span class="hero-title" data-editable="heroTitle">AI产品经理 · 立志做一名略懂技术的产品人！</span>
+            </div>
+            <p class="hero-description" data-editable="heroDescription">
+                深度了解产品+AI落地链路，熟悉Prompt工程、RAG语义检索增强、Multi Agent等工程手段。拥有出色的表达能力与市场调研能力，专注于AI驱动的产品创新。
+            </p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">了解更多 <i class="fas fa-arrow-down"></i></a>
+                <a href="#contact" class="btn btn-outline">联系我 <i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>向下滚动</span>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">
+                <span class="title-icon"><i class="fas fa-user"></i></span>
+                关于我
+            </h2>
+            <div class="about-grid animate-on-scroll">
+                <div class="about-avatar">
+                    <div class="avatar-frame">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <div class="info-card">
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-signature"></i> 姓名</span>
+                            <span class="info-value" data-editable="infoName">常连镇</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-graduation-cap"></i> 学历</span>
+                            <span class="info-value" data-editable="infoEducation">本科 · 大数据管理与应用</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-university"></i> 学校</span>
+                            <span class="info-value" data-editable="infoSchool">中国矿业大学（211 & 双一流）</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-calendar-alt"></i> 在校时间</span>
+                            <span class="info-value" data-editable="infoTime">2022.9 - 2026.6</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-phone"></i> 电话</span>
+                            <span class="info-value" data-editable="infoPhone">138-****-4774</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label"><i class="fas fa-envelope"></i> 邮箱</span>
+                            <span class="info-value" data-editable="infoEmail">1186354707@qq.com</span>
+                        </div>
+                    </div>
+                    <p class="about-bio" data-editable="aboutBio">
+                        主修技能：Python编程、数据分析、提示词工程、RAG、机器学习、推荐系统、数据可视化、市场调研。主修课程成绩优异：机器学习（98）、数据结构与算法（94）、非结构化数据分析（95）、市场研究方法（92）、Python程序设计（94）。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实习经历 -->
+    <section class="section section-dark" id="experience">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">
+                <span class="title-icon"><i class="fas fa-briefcase"></i></span>
+                实习经历
+            </h2>
+            <div class="timeline" id="timelineContainer">
+                <!-- 腾讯 -->
+                <div class="timeline-item animate-on-scroll" data-experience-id="exp1">
+                    <div class="timeline-dot">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-company" data-editable="exp1Company">腾讯</h3>
+                            <span class="timeline-date" data-editable="exp1Date">2025.5 - 至今</span>
+                        </div>
+                        <div class="timeline-role" data-editable="exp1Role">产品经理（商业化+AI）</div>
+                        <div class="timeline-department" data-editable="exp1Department">商业AI部</div>
+                        <ul class="timeline-details">
+                            <li data-editable="exp1Detail1">【增长内容Agent】搭建端到端内容生成能力，以"渠道×形态×内容"拆解方案，采用Multi Agent主从架构，意图识别成功率96%，输出合格率88%，知识库召回率91%，文案创作时间从1-2天缩短至0.5天</li>
+                            <li data-editable="exp1Detail2">【流量分析Agent】分析对话数据，按业务场景分类流量问题，接入平台数据实现实时查询与分析，GSB测评合格率90%，AB测试问题解决率80%以上</li>
+                            <li data-editable="exp1Detail3">【划词引用Agent】通过QA数据分析发现16%问题为基本名词解释，搭建划词引用功能，设计"悬浮窗+侧边栏"交互逻辑，合格率达93%，预期提高妙问DAU月增速5%-10%</li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span class="tag">Multi Agent</span>
+                            <span class="tag">Prompt工程</span>
+                            <span class="tag">RAG</span>
+                            <span class="tag">商业化</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 智用远景科技 -->
+                <div class="timeline-item animate-on-scroll" data-experience-id="exp2">
+                    <div class="timeline-dot">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-company" data-editable="exp2Company">智用远景科技</h3>
+                            <span class="timeline-date" data-editable="exp2Date">2025.2 - 2025.4</span>
+                        </div>
+                        <div class="timeline-role" data-editable="exp2Role">AI产品经理</div>
+                        <div class="timeline-department" data-editable="exp2Department">AI产品部</div>
+                        <ul class="timeline-details">
+                            <li data-editable="exp2Detail1">【美智洞察】基于推荐系统的智能工牌，采用"用户画像+AI"形式构建推荐模型，稳定输出概率达98%（500条测试），用户付费转化率提高6%</li>
+                            <li data-editable="exp2Detail2">【AI网资】AI赋能网店助手，对接用户需求初筛，通过提示词约束与知识库更新解决大模型幻觉问题，半托管模式AI采纳率90%以上，全托管模式顾客留资增长24.3%</li>
+                            <li data-editable="exp2Detail3">【粉丝雷达】AI+RPA模式实现获客全流程自动化，深入调研房地产、汽车等行业获客流程，用户获客效率提高30%，付费转化率提高14%</li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span class="tag">推荐系统</span>
+                            <span class="tag">用户画像</span>
+                            <span class="tag">AI+RPA</span>
+                            <span class="tag">竞品分析</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在校项目经历 -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">
+                <span class="title-icon"><i class="fas fa-project-diagram"></i></span>
+                在校项目经历
+            </h2>
+            <div class="timeline" id="projectsContainer">
+                <div class="timeline-item animate-on-scroll" data-experience-id="proj1">
+                    <div class="timeline-dot">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-company" data-editable="proj1Name">周易小馆</h3>
+                            <span class="timeline-date" data-editable="proj1Date">2024.9 - 2024.11</span>
+                        </div>
+                        <div class="timeline-role" data-editable="proj1Role">个人独立完成 · 角色扮演类AI小程序</div>
+                        <ul class="timeline-details">
+                            <li data-editable="proj1Detail1">通过问卷收集用户偏好，基于描述性统计和K-means聚类进行用户价值分层，将用户分为五类，结合竞品分析明确核心需求</li>
+                            <li data-editable="proj1Detail2">基于CoZe平台，用古典书籍搭建知识库，接入多方工具API赋予多模态能力，一期实现基本功能+RAG，二期增强人物情感色彩</li>
+                            <li data-editable="proj1Detail3">综合基础能力层、用户体验层、价值安全层构建黄金测试集，大模型稳定输出概率达97%（200条测试），输出合格率达96%</li>
+                        </ul>
+                        <div class="timeline-tags">
+                            <span class="tag">CoZe平台</span>
+                            <span class="tag">RAG</span>
+                            <span class="tag">用户调研</span>
+                            <span class="tag">K-means聚类</span>
+                            <span class="tag">微信小程序</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="section section-dark" id="skills">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">
+                <span class="title-icon"><i class="fas fa-code"></i></span>
+                专业技能
+            </h2>
+            <div class="skills-grid animate-on-scroll">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI产品能力</h3>
+                    <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
+                    <p data-editable="skillAI">Prompt工程 / RAG / Multi Agent / 大模型评测 / CoZe / Dify</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>数据分析</h3>
+                    <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
+                    <p data-editable="skillData">Python / 数据可视化 / 数据挖掘 / 机器学习 / 推荐系统</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>产品设计</h3>
+                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
+                    <p data-editable="skillProduct">原型图绘制 / PRD / AARRR / AISAS / 竞品分析 / 用户调研</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-comments"></i></div>
+                    <h3>沟通表达</h3>
+                    <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
+                    <p data-editable="skillComm">全国最佳辩论团 / 市场调研 / 需求分析 / 跨团队协作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 获奖记录 -->
+    <section class="section" id="awards">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">
+                <span class="title-icon"><i class="fas fa-trophy"></i></span>
+                荣誉奖项
+            </h2>
+            <div class="skills-grid animate-on-scroll">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-award"></i></div>
+                    <h3>商赛类</h3>
+                    <p data-editable="awardBiz">高校商业精英挑战赛创新创业竞赛全国二等奖、全国大学生电子商务创新创意及创业挑战赛校一等奖</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>建模类</h3>
+                    <p data-editable="awardModel">华数杯数学建模全国优胜奖、五一数学建模省三等奖</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-microphone"></i></div>
+                    <h3>语言类</h3>
+                    <p data-editable="awardLang">华语辩论杯市铜奖、"三体开辩"全国最佳辩论团、校辩论赛冠军</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-medal"></i></div>
+                    <h3>奖学金</h3>
+                    <p data-editable="awardScholar">校一等奖学金、校二等奖学金等</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section class="section section-dark" id="contact">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">
+                <span class="title-icon"><i class="fas fa-paper-plane"></i></span>
+                联系我
+            </h2>
+            <div class="contact-grid animate-on-scroll">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>邮箱</h3>
+                    <p data-editable="contactEmail">1186354707@qq.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <h3>电话</h3>
+                    <p data-editable="contactPhone">138-****-4774</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-university"></i></div>
+                    <h3>学校</h3>
+                    <p data-editable="contactSchool">中国矿业大学</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>专业</h3>
+                    <p data-editable="contactMajor">大数据管理与应用</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p data-editable="footerText">© 2026 常连镇 · 用 ❤️ 构建</p>
+    </footer>
+
+    <script src="particles.js"></script>
+    <script src="editor.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
